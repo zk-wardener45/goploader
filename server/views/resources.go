@@ -20,8 +20,8 @@ import (
 	"github.com/Depado/goploader/server/utils"
 )
 
-// Create handles the multipart form upload
-func Create(c *gin.Context) {
+// CreateC handles the multipart form upload and creates an encrypted file
+func CreateC(c *gin.Context) {
 	var err error
 	var duration time.Duration
 	var once bool
@@ -109,8 +109,8 @@ func Create(c *gin.Context) {
 	c.String(http.StatusCreated, "%v://%s/v/%s/%s\n", utils.DetectScheme(c), ns, u, k)
 }
 
-// View handles the file views
-func View(c *gin.Context) {
+// ViewC handles the file views for encrypted files
+func ViewC(c *gin.Context) {
 	var err error
 
 	id := c.Param("uniuri")
@@ -150,8 +150,8 @@ func View(c *gin.Context) {
 	}
 }
 
-// Head handles the head request for a file
-func Head(c *gin.Context) {
+// HeadC handles the head request for an encryptd file
+func HeadC(c *gin.Context) {
 	var err error
 
 	id := c.Param("uniuri")
